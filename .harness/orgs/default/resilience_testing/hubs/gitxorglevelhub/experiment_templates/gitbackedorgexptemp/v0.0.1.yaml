@@ -1,0 +1,77 @@
+apiVersion: litmuschaos.io/v1beta1
+hubIdentity: gitxorglevelhub
+identity: gitbackedorgexptemp
+kind: ChaosExperimentTemplate
+name: git-backed-org-exp-temp
+orgIdentifier: default
+spec:
+  actions:
+  - continueOnCompletion: false
+    identity: org-level-custom-script-action-temp
+    isEnterprise: false
+    name: org-level-custom-script-action-temp-iey
+    values: []
+    versionLabel: "2"
+  - continueOnCompletion: false
+    identity: org-delay-action-temp
+    isEnterprise: false
+    name: org-delay-action-temp-sep
+    values:
+    - name: DURATION
+      value: <+input>
+  cleanupPolicy: delete
+  faults:
+  - authEnabled: false
+    identity: org-fault-template
+    isEnterprise: false
+    name: org-fault-template-ir4
+    values: []
+  - authEnabled: false
+    identity: org-level-fault-templ-2
+    isEnterprise: false
+    name: org-level-fault-templ-2-q59
+    revision: v1
+    values: []
+  infraType: KubernetesV2
+  probes:
+  - duration: 30s
+    identity: org-level-probe2
+    isEnterprise: false
+    name: org-level-probe2-zam
+    values: []
+    versionLabel: "1"
+    weightage: 10
+  - duration: 30s
+    identity: org-level-http-probe-temp
+    isEnterprise: false
+    name: org-level-http-probe-temp-6fg
+    values:
+    - name: URL
+      value: <+input>
+    weightage: 10
+  vertices:
+  - end: {}
+    name: v-is4
+    start:
+      actions:
+      - name: org-level-custom-script-action-temp-iey
+      - name: org-delay-action-temp-sep
+      faults:
+      - name: org-fault-template-ir4
+      - name: org-level-fault-templ-2-q59
+      probes:
+      - name: org-level-probe2-zam
+      - name: org-level-http-probe-temp-6fg
+  - end:
+      actions:
+      - name: org-level-custom-script-action-temp-iey
+      - name: org-delay-action-temp-sep
+      faults:
+      - name: org-fault-template-ir4
+      - name: org-level-fault-templ-2-q59
+      probes:
+      - name: org-level-probe2-zam
+      - name: org-level-http-probe-temp-6fg
+    name: v-end
+    start: {}
+versionLabel: v0.0.1
