@@ -1,5 +1,6 @@
 apiVersion: litmuschaos.io/v1beta1
 identity: exp-temp-code-gitx-23-11-vvt-copy
+hubIdentity: gitbackedprojecthub
 kind: ChaosExperimentTemplate
 name: exp-temp-code-gitx-23-11-vvt-copy
 orgIdentifier: default
