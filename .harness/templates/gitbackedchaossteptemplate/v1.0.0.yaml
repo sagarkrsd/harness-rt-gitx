@@ -12,6 +12,8 @@ template:
       tasks:
         - identifier: pod-cpu-hog-mv1
           values:
+            - name: TARGET_WORKLOAD_KIND
+              value: ""
             - name: TARGET_WORKLOAD_NAMESPACE
               value: <+input>
             - name: TARGET_WORKLOAD_NAMES
