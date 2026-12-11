@@ -1,5 +1,4 @@
 apiVersion: litmuschaos.io/v1beta1
-hubIdentity: demoremoterthub2211
 identity: exp-temp-code-gitx-23-11-vvt-copy
 kind: ChaosExperimentTemplate
 name: exp-temp-code-gitx-23-11-vvt-copy
