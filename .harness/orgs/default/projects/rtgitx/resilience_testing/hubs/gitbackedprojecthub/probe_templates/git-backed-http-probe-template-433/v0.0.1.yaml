@@ -1,0 +1,42 @@
+hubIdentity: gitbackedprojecthub
+identity: git-backed-http-probe-template-433
+name: git-backed-http-probe-template-433
+orgIdentifier: default
+projectIdentifier: rtgitx
+spec:
+  infrastructureType: Kubernetes
+  inputs:
+  - allowedValues: null
+    category: ""
+    default: null
+    description: ""
+    name: URL
+    path: .probeProperties.httpProbe.url
+    required: false
+    stringify: false
+    tags: null
+    tooltipId: ""
+    type: String
+    validator: ""
+    value: <+input>
+  probeProperties:
+    httpProbe:
+      method:
+        get:
+          criteria: ==
+          responseCode: "200"
+      tlsConfig:
+        caFile: ""
+        certFile: ""
+        keyFile: ""
+      url: <+input>
+  runProperties:
+    attempt: 1
+    initialDelay: 5s
+    interval: 2s
+    pollingInterval: 30s
+    stopOnFailure: true
+    timeout: 10s
+    verbosity: debug
+  type: httpProbe
+versionLabel: v0.0.1
