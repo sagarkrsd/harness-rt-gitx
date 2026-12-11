@@ -4,7 +4,7 @@ hubIdentity: gitbackedprojecthub
 kind: ChaosExperimentTemplate
 name: exp-temp-code-gitx-23-11-vvt-copy
 orgIdentifier: default
-projectIdentifier: default_project
+projectIdentifier: rtgitx
 spec:
   actions:
   - continueOnCompletion: false
