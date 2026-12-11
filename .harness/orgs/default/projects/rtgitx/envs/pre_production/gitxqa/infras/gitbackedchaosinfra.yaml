@@ -1,0 +1,13 @@
+infrastructureDefinition:
+  name: git-backed-chaos-infra
+  identifier: gitbackedchaosinfra
+  orgIdentifier: default
+  projectIdentifier: rtgitx
+  environmentRef: gitxqa
+  deploymentType: Kubernetes
+  type: KubernetesDirect
+  spec:
+    connectorRef: account.qaaccountconnector
+    namespace: hce
+    releaseName: release-<+INFRA_KEY_SHORT_ID>
+  allowSimultaneousDeployments: false
