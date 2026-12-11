@@ -1,0 +1,12 @@
+hubIdentity: gitbackedprojecthub
+identity: git-backed-delay-action-437
+name: git-backed-delay-action-437
+orgIdentifier: default
+projectIdentifier: rtgitx
+spec:
+  actionProperties:
+    delayAction:
+      duration: 5s
+  infrastructureType: Kubernetes
+  type: delay
+versionLabel: v1.0.0
