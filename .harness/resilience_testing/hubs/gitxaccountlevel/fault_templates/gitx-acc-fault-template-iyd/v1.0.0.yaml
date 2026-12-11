@@ -1,0 +1,33 @@
+hubIdentity: gitxaccountlevel
+identity: gitx-acc-fault-template-iyd
+name: gitx-acc-fault-template-iyd
+spec:
+  category:
+  - Kubernetes
+  infras:
+  - KubernetesV2
+  links:
+  - name: Permissions
+    url: ""
+  permissionsRequired: Basic
+  spec:
+    chaos:
+      faultName: byoc-injector
+      kubernetes:
+        args:
+        - kubectl get po -n kube-system
+        command:
+        - /bin/sh
+        - -c
+        containerSecurityContext:
+          capabilities: {}
+        hostIPC: false
+        hostNetwork: false
+        hostPID: false
+        image: bitnami/kubectl:latest
+        resourceRequirements: {}
+      params:
+      - name: CHAOS_DURATION
+        value: 30s
+  type: Custom
+versionLabel: v1.0.0
