@@ -1,0 +1,113 @@
+template:
+  name: chaos-235-git-backed
+  type: Pipeline
+  tags: {}
+  spec:
+    stages:
+      - stage:
+          name: chaos
+          identifier: chaos
+          tags: {}
+          template:
+            templateRef: account.chaosstage235
+            versionLabel: v1
+            templateInputs:
+              type: Custom
+              spec:
+                execution:
+                  steps:
+                    - step:
+                        identifier: chaos235
+                        template:
+                          templateInputs:
+                            type: Chaos
+                            spec:
+                              identifier: gitxacclevelexptemplate
+                              tasks:
+                                - identifier: pod-delete-bm0
+                                  values:
+                                    - name: TOTAL_CHAOS_DURATION
+                                      value: <+input>
+                                    - name: TARGET_WORKLOAD_NAMESPACE
+                                      value: <+input>
+                                    - name: TARGET_WORKLOAD_NAMES
+                                      value: <+input>
+                                - identifier: account-level-http-probe-txa
+                                  values:
+                                    - name: URL
+                                      value: <+input>
+                                - identifier: account-level-http-probe-mo3
+                                  values:
+                                    - name: URL
+                                      value: <+input>
+                                - identifier: pod-replica-count-check-xj4
+                                  values:
+                                    - name: TARGET_NAMES
+                                      value: <+input>
+                                    - name: TARGET_NAMESPACE
+                                      value: <+input>
+                              infraReference: <+input>
+      - stage:
+          name: chaos-git
+          identifier: chaosgit
+          tags: {}
+          template:
+            templateRef: account.chaosstage235
+            versionLabel: v2.0.0
+            templateInputs:
+              type: Custom
+              spec:
+                execution:
+                  steps:
+                    - step:
+                        identifier: chaos235
+                        template:
+                          templateInputs:
+                            type: Chaos
+                            spec:
+                              identifier: gitxacclevelexptemplate
+                              tasks:
+                                - identifier: pod-delete-bm0
+                                  values:
+                                    - name: TOTAL_CHAOS_DURATION
+                                      value: <+input>
+                                    - name: TARGET_WORKLOAD_NAMESPACE
+                                      value: <+input>
+                                    - name: TARGET_WORKLOAD_NAMES
+                                      value: <+input>
+                                - identifier: account-level-http-probe-txa
+                                  values:
+                                    - name: URL
+                                      value: <+input>
+                                - identifier: account-level-http-probe-mo3
+                                  values:
+                                    - name: URL
+                                      value: <+input>
+                                - identifier: pod-replica-count-check-xj4
+                                  values:
+                                    - name: TARGET_NAMES
+                                      value: <+input>
+                                    - name: TARGET_NAMESPACE
+                                      value: <+input>
+                              infraReference: <+input>
+                    - step:
+                        identifier: gitbackedchaosstep
+                        template:
+                          templateInputs:
+                            type: Chaos
+                            spec:
+                              identifier: gitbackedaccleveltemp
+                              tasks:
+                                - identifier: pod-cpu-hog-mv1
+                                  values:
+                                    - name: TARGET_WORKLOAD_NAMESPACE
+                                      value: <+input>
+                                    - name: TARGET_WORKLOAD_NAMES
+                                      value: <+input>
+                                - identifier: account-level-http-probe-1gi
+                                  values:
+                                    - name: URL
+                                      value: <+input>
+                              infraReference: <+input>
+  identifier: chaos235gitbacked
+  versionLabel: v2
