@@ -1,0 +1,26 @@
+hubIdentity: gitbackedprojecthub
+identity: git-backed-delay-action-436
+name: git-backed-delay-action-436
+orgIdentifier: default
+projectIdentifier: rtgitx
+spec:
+  actionProperties:
+    delayAction:
+      duration: <+input>
+  infrastructureType: Kubernetes
+  inputs:
+  - allowedValues: null
+    category: ""
+    default: null
+    description: ""
+    name: DURATION
+    path: .actionProperties.delayAction.duration
+    required: true
+    stringify: false
+    tags: null
+    tooltipId: ""
+    type: String
+    validator: ""
+    value: <+input>
+  type: delay
+versionLabel: v1.0.0
