@@ -1,0 +1,98 @@
+apiVersion: litmuschaos.io/v1beta1
+hubIdentity: gitxprojectlevelhub
+identity: projlevelexptemplate
+kind: ChaosExperimentTemplate
+name: proj-level-exp-template
+orgIdentifier: default
+projectIdentifier: rtgitx
+spec:
+  actions:
+  - continueOnCompletion: false
+    identity: delay-action
+    isEnterprise: false
+    name: delay-action-uhz
+    values:
+    - name: DURATION
+      value: <+input>
+  cleanupPolicy: delete
+  faults:
+  - authEnabled: false
+    identity: pod-network-latency
+    isEnterprise: true
+    name: pod-network-latency-wyk
+    values:
+    - name: TARGET_WORKLOAD_KIND
+      value: deployment
+    - name: TARGET_WORKLOAD_NAMESPACE
+      value: <+input>
+    - name: TARGET_WORKLOAD_NAMES
+      value: <+input>
+  - authEnabled: false
+    identity: proj-level-fault-template
+    isEnterprise: false
+    name: proj-level-fault-template-2u7
+    values: []
+  infraType: KubernetesV2
+  probes:
+  - duration: 30s
+    identity: proj-http-probe
+    isEnterprise: false
+    name: proj-http-probe-20h
+    values:
+    - name: URL
+      value: <+input>
+    weightage: 10
+  - duration: 30s
+    identity: proj-http-probe
+    isEnterprise: false
+    name: proj-http-probe-i5z
+    values:
+    - name: URL
+      value: <+input>
+    weightage: 10
+  - duration: 30s
+    identity: proj-http-probe
+    isEnterprise: false
+    name: proj-http-probe-o7s
+    values:
+    - name: URL
+      value: <+input>
+    weightage: 10
+  vertices:
+  - end: {}
+    name: v-miz
+    start:
+      actions:
+      - name: delay-action-uhz
+      faults:
+      - name: proj-level-fault-template-2u7
+      probes:
+      - name: proj-http-probe-20h
+  - end:
+      actions:
+      - name: delay-action-uhz
+      faults:
+      - name: proj-level-fault-template-2u7
+      probes:
+      - name: proj-http-probe-20h
+    name: v-wzp
+    start:
+      faults:
+      - name: pod-network-latency-wyk
+      probes:
+      - name: proj-http-probe-i5z
+  - end:
+      faults:
+      - name: pod-network-latency-wyk
+      probes:
+      - name: proj-http-probe-i5z
+    name: v-o9h
+    start:
+      probes:
+      - name: proj-http-probe-o7s
+  - end:
+      probes:
+      - name: proj-http-probe-o7s
+    name: v-end
+    start: {}
+versionLabel: v1
