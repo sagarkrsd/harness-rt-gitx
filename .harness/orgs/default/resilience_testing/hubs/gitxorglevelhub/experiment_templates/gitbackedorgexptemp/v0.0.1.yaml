@@ -32,6 +32,17 @@ spec:
     name: org-level-fault-templ-2-q59
     revision: v1
     values: []
+  - authEnabled: false
+    identity: pod-network-latency
+    isEnterprise: true
+    name: pod-network-latency-307
+    values:
+    - name: TARGET_WORKLOAD_KIND
+      value: deployment
+    - name: TARGET_WORKLOAD_NAMESPACE
+      value: <+input>
+    - name: TARGET_WORKLOAD_NAMES
+      value: <+input>
   infraType: KubernetesV2
   probes:
   - duration: 30s
@@ -59,6 +70,7 @@ spec:
       faults:
       - name: org-fault-template-ir4
       - name: org-level-fault-templ-2-q59
+      - name: pod-network-latency-307
       probes:
       - name: org-level-probe2-zam
       - name: org-level-http-probe-temp-6fg
@@ -69,6 +81,7 @@ spec:
       faults:
       - name: org-fault-template-ir4
       - name: org-level-fault-templ-2-q59
+      - name: pod-network-latency-307
       probes:
       - name: org-level-probe2-zam
       - name: org-level-http-probe-temp-6fg
