@@ -1,0 +1,97 @@
+apiVersion: litmuschaos.io/v1beta1
+hubIdentity: gitbackedprojecthub
+identity: gitbackedprojexptemplate
+kind: ChaosExperimentTemplate
+name: git-backed-proj-exp-template
+orgIdentifier: default
+projectIdentifier: rtgitx
+spec:
+  actions:
+  - continueOnCompletion: false
+    identity: git-backed-delay-action-436
+    isEnterprise: false
+    name: git-backed-delay-action-436-om7
+    values:
+    - name: DURATION
+      value: <+input>
+  - continueOnCompletion: false
+    identity: git-backed-delay-action-436
+    isEnterprise: false
+    name: git-backed-delay-action-436-tqd
+    values:
+    - name: DURATION
+      value: <+input>
+    versionLabel: v1.0.0
+  cleanupPolicy: delete
+  faults:
+  - authEnabled: false
+    identity: git-backed-custom-fault
+    isEnterprise: false
+    name: git-backed-custom-fault-f5m
+    revision: v1.0.0
+    values: []
+  - authEnabled: false
+    identity: pod-network-latency
+    isEnterprise: true
+    name: pod-network-latency-877
+    values:
+    - name: TARGET_WORKLOAD_KIND
+      value: deployment
+    - name: TARGET_WORKLOAD_NAMESPACE
+      value: <+input>
+    - name: TARGET_WORKLOAD_NAMES
+      value: <+input>
+  infraType: KubernetesV2
+  probes:
+  - duration: 30s
+    identity: git-backed-http-probe-template-433
+    isEnterprise: false
+    name: git-backed-http-probe-template-433-3aj
+    values:
+    - name: URL
+      value: <+input>
+    weightage: 10
+  - duration: 30s
+    identity: git-backed-http-probe-template-433
+    isEnterprise: false
+    name: git-backed-http-probe-template-433-gr0
+    values:
+    - name: URL
+      value: <+input>
+    versionLabel: v0.0.1
+    weightage: 10
+  vertices:
+  - end: {}
+    name: v-885
+    start:
+      actions:
+      - name: git-backed-delay-action-436-tqd
+      faults:
+      - name: pod-network-latency-877
+      probes:
+      - name: git-backed-http-probe-template-433-gr0
+  - end:
+      actions:
+      - name: git-backed-delay-action-436-tqd
+      faults:
+      - name: pod-network-latency-877
+      probes:
+      - name: git-backed-http-probe-template-433-gr0
+    name: v-f6t
+    start:
+      actions:
+      - name: git-backed-delay-action-436-om7
+      faults:
+      - name: git-backed-custom-fault-f5m
+      probes:
+      - name: git-backed-http-probe-template-433-3aj
+  - end:
+      actions:
+      - name: git-backed-delay-action-436-om7
+      faults:
+      - name: git-backed-custom-fault-f5m
+      probes:
+      - name: git-backed-http-probe-template-433-3aj
+    name: v-end
+    start: {}
+versionLabel: v2.0.0
