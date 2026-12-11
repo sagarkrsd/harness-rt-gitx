@@ -1,0 +1,63 @@
+apiVersion: litmuschaos.io/v1beta1
+hubIdentity: gitxaccountlevel
+identity: gitbackedaccleveltemp
+kind: ChaosExperimentTemplate
+name: git-backed-acc-level-temp
+spec:
+  actions:
+  - continueOnCompletion: false
+    identity: acc-level-delay-action
+    isEnterprise: false
+    name: acc-level-delay-action-cut
+    values: []
+  cleanupPolicy: delete
+  faults:
+  - authEnabled: false
+    identity: gitx-acc-fault-template
+    isEnterprise: false
+    name: gitx-acc-fault-template-fme
+    values: []
+  - authEnabled: false
+    identity: pod-cpu-hog
+    isEnterprise: true
+    name: pod-cpu-hog-mv1
+    values:
+    - name: TARGET_WORKLOAD_KIND
+      value: deployment
+    - name: TARGET_WORKLOAD_NAMESPACE
+      value: <+input>
+    - name: TARGET_WORKLOAD_NAMES
+      value: <+input>
+  infraType: KubernetesV2
+  probes:
+  - duration: 30s
+    identity: account-level-http-probe
+    isEnterprise: false
+    name: account-level-http-probe-1gi
+    values:
+    - name: URL
+      value: <+input>
+    versionLabel: "1"
+    weightage: 10
+  vertices:
+  - end: {}
+    name: v-fne
+    start:
+      actions:
+      - name: acc-level-delay-action-cut
+      faults:
+      - name: gitx-acc-fault-template-fme
+      - name: pod-cpu-hog-mv1
+      probes:
+      - name: account-level-http-probe-1gi
+  - end:
+      actions:
+      - name: acc-level-delay-action-cut
+      faults:
+      - name: gitx-acc-fault-template-fme
+      - name: pod-cpu-hog-mv1
+      probes:
+      - name: account-level-http-probe-1gi
+    name: v-end
+    start: {}
+versionLabel: v1.0.0
