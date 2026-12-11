@@ -22,6 +22,13 @@ spec:
     - name: DURATION
       value: <+input>
     versionLabel: v1.0.0
+  - continueOnCompletion: false
+    gitBranch: main-patch-action-10dec
+    identity: git-backed-delay-action-437
+    isEnterprise: false
+    name: git-backed-delay-action-437-0b1
+    values: []
+    versionLabel: v1.0.0
   cleanupPolicy: delete
   faults:
   - authEnabled: false
@@ -60,6 +67,16 @@ spec:
       value: <+input>
     versionLabel: v0.0.1
     weightage: 10
+  - duration: 30s
+    gitBranch: main-patch-probe-10dec
+    identity: git-backed-http-probe-434
+    isEnterprise: false
+    name: git-backed-http-probe-434-hlg
+    values:
+    - name: ATTEMPT
+      value: <+input>
+    versionLabel: v1.0.0
+    weightage: 10
   vertices:
   - end: {}
     name: v-885
@@ -77,6 +94,17 @@ spec:
       - name: pod-network-latency-877
       probes:
       - name: git-backed-http-probe-template-433-gr0
+    name: v-hoq
+    start:
+      actions:
+      - name: git-backed-delay-action-437-0b1
+      probes:
+      - name: git-backed-http-probe-434-hlg
+  - end:
+      actions:
+      - name: git-backed-delay-action-437-0b1
+      probes:
+      - name: git-backed-http-probe-434-hlg
     name: v-f6t
     start:
       actions:
