@@ -1,0 +1,27 @@
+template:
+  name: git-backed-chaos-step-template
+  identifier: gitbackedchaossteptemplate
+  versionLabel: v1.0.0
+  type: Step
+  tags: {}
+  spec:
+    type: Chaos
+    timeout: 10m
+    spec:
+      expectedResilienceScore: 50
+      tasks:
+        - identifier: pod-cpu-hog-mv1
+          values:
+            - name: TARGET_WORKLOAD_NAMESPACE
+              value: <+input>
+            - name: TARGET_WORKLOAD_NAMES
+              value: <+input>
+        - identifier: account-level-http-probe-1gi
+          values:
+            - name: URL
+              value: <+input>
+      identifier: gitbackedaccleveltemp
+      kind: template
+      hubRef: account.gitxaccountlevel
+      infraReference: <+input>
+      infraType: KubernetesV2
