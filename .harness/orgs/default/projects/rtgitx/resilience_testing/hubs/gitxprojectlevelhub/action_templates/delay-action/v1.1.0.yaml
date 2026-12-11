@@ -1,0 +1,13 @@
+description: Waits for a configurable duration
+hubIdentity: gitxprojectlevelhub
+identity: delay-action
+name: Delay Action
+orgIdentifier: default
+projectIdentifier: rtgitx
+spec:
+  actionProperties:
+    delayAction:
+      duration: 2s
+  infrastructureType: Kubernetes
+  type: delay
+versionLabel: v1.1.0
