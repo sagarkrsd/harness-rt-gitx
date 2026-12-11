@@ -38,7 +38,7 @@ spec:
     name: pod-network-latency-307
     values:
     - name: TARGET_WORKLOAD_KIND
-      value: deployment
+      value: <+input>
     - name: TARGET_WORKLOAD_NAMESPACE
       value: <+input>
     - name: TARGET_WORKLOAD_NAMES
